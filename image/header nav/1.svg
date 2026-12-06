@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170.08 170.06">
+  <defs>
+    <style>
+      .cls-1 {
+      fill: var(--icon-school-fill, #fa3924);
+      fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1" data-name="Layer 1">
+    <polygon id="Filimo-School-Logomark-Green" class="cls-1" points="158.78 31.9 .27 11.34 .05 0 170.08 28.34 170.08 141.72 .05 170.06 0 90.7 158.74 70.4 158.74 64.94 0 79.36 0 68.02 158.74 59.48 158.74 54.02 0 56.69 0 45.35 158.74 48.56 158.74 43.11 0 34.01 .03 22.67 158.74 37.65 158.78 31.9"/>
+  </g>
+</svg>
