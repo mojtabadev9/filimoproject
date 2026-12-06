@@ -41,7 +41,7 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
-    --animate-hero-fade: herofade 18s infinite;
+    --animate-hero-fade: herofade 24s linear infinite backwards;
   }
 }
 @layer base {
@@ -1371,15 +1371,15 @@
     opacity: 0;
     visibility: hidden;
   }
-  4% {
+  3% {
     opacity: 1;
     visibility: visible;
   }
-  33% {
+  25% {
     opacity: 1;
     visibility: visible;
   }
-  38% {
+  28% {
     opacity: 0;
     visibility: hidden;
   }

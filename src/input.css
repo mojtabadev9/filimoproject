@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --animate-hero-fade: herofade 18s infinite;
+  /* Four slides, each starting six seconds after the previous one. */
+  --animate-hero-fade: herofade 24s linear infinite backwards;
 
   @keyframes herofade {
     0% {
       opacity: 0;
       visibility: hidden;
     }
-    4% {
+    3% {
       opacity: 1;
       visibility: visible;
     }
-    33% {
+    25% {
       opacity: 1;
       visibility: visible;
     }
-    38% {
+    28% {
       opacity: 0;
       visibility: hidden;
     }
