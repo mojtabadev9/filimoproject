@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./src/output.css">
 </head>
 <body>
-      <header class="relative w-full">
+ <header class="relative w-full">
       <!-- NAVBAR SECTION -->
       <div  class="flex justify-between absolute px-8 bg-linear-to-b from-black/60 via-black/40 to-transparent inset-x-0 top-0 z-10">
           <div class="flex items-center gap-12">
@@ -156,7 +156,501 @@
           <a href="" ><img src="./image/Special Section/4.jpg" alt="" class="rounded-sm" /></a>
         </div>
       </div>
-    </header>
+ </header>
+  <main>
+      <!-- SELECTION MENU -->
+      <section class="flex items-center gap-5 h-17 bg-[#272727] rounded-xl relative top-70 w-360 px-5 mx-auto" >
+        <div class="dropdown-container relative w-56">
+          <button  class="dropdown-button w-full h-12 px-4 text-white font-bold text-[13px] bg-[#272727] border border-neutral-700 rounded-xl flex items-center justify-between focus:outline-none"  >
+            <span>فیلم و سریال:</span>
+            <svg class="arrow-icon h-4 w-4 transition-transform duration-300"  fill="none"  viewBox="0 0 24 24"  stroke="currentColor"  >
+              <path  stroke-linecap="round"   stroke-linejoin="round" stroke-width="2"  d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <ul  class="dropdown-menu hidden absolute z-20 w-full mt-2 bg-[#272727] border border-neutral-700 rounded-xl shadow-2xl overflow-hidden py-1" >
+            <li  class="dropdown-item px-4 py-3 text-[13px] text-white hover:bg-neutral-700 cursor-pointer"  >
+              فیلم اول
+            </li>
+            <li  class="dropdown-item px-4 py-3 text-[13px] text-white hover:bg-neutral-700 cursor-pointer"  >
+              فیلم دوم
+            </li>
+          </ul>
+        </div>
+        <div class="dropdown-container relative w-56">
+          <button  class="dropdown-button w-full h-12 px-4 text-white font-bold text-[13px] bg-[#272727] border border-neutral-700 rounded-xl flex items-center justify-between focus:outline-none" >
+            <span>دسته‌بندی:</span>
+            <svg  class="arrow-icon h-4 w-4 transition-transform duration-300"  fill="none"  viewBox="0 0 24 24" stroke="currentColor">
+              <path  stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <ul  class="dropdown-menu hidden absolute z-20 w-full mt-2 bg-[#272727] border border-neutral-700 rounded-xl shadow-2xl overflow-hidden py-1">
+            <li class="dropdown-item px-4 py-3 text-[13px] text-white hover:bg-neutral-700 cursor-pointer" >
+              اکشن
+            </li>
+            <li  class="dropdown-item px-4 py-3 text-[13px] text-white hover:bg-neutral-700 cursor-pointer" >
+              کمدی
+            </li>
+          </ul>
+        </div>
+        <div class="dropdown-container relative w-56">
+          <button  class="dropdown-button w-full h-12 px-4 text-white font-bold text-[13px] bg-[#272727] border border-neutral-700 rounded-xl flex items-center justify-between focus:outline-none" >
+            <span>دسته‌بندی:</span>
+            <svg  class="arrow-icon h-4 w-4 transition-transform duration-300" fill="none"  viewBox="0 0 24 24" stroke="currentColor"  >
+              <path  stroke-linecap="round"   stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"  />
+            </svg>
+          </button>
+          <ul  class="dropdown-menu hidden absolute z-20 w-full mt-2 bg-[#272727] border border-neutral-700 rounded-xl shadow-2xl overflow-hidden py-1"  >
+            <li  class="dropdown-item px-4 py-3 text-[13px] text-white hover:bg-neutral-700 cursor-pointer"  >
+              اکشن
+            </li>
+            <li  class="dropdown-item px-4 py-3 text-[13px] text-white hover:bg-neutral-700 cursor-pointer" >
+              کمدی
+            </li>
+          </ul>
+        </div>
+        <div class="relative w-52" id="country-dropdown" dir="rtl">
+          <!-- دکمه باز و بسته کردن منو -->
+          <button type="button" id="country-button" class="flex h-12 w-full items-center justify-between rounded-xl border border-neutral-700 bg-[#272727] px-4 text-[13px] font-bold text-white hover:border-neutral-500" aria-expanded="false"
+          >
+            <span>کشور سازنده:</span>
+            <svg  id="country-arrow"  class="h-4 w-4 text-neutral-400 transition-transform" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round"stroke-linejoin="round" stroke-width="2"d="m19 9-7 7-7-7"/>
+            </svg>
+          </button>
 
+          <!-- پنل گزینه‌ها -->
+          <div id="country-menu" class="absolute right-0 top-full z-50 mt-2 hidden w-[450px] rounded-xl border border-neutral-800 bg-[#202020] p-4 text-white shadow-2xl" >
+            <p  class="mb-4 rounded-full bg-[#303030] px-3 py-2 text-center text-xs text-neutral-300" >
+              فقط سه گزینه را می‌توانید انتخاب کنید
+            </p>
+            <p id="country-message"  class="mb-3 hidden text-center text-xs text-red-400" >
+              حداکثر سه کشور قابل انتخاب است.
+            </p>
+            <div class="grid grid-cols-3 gap-2">
+              <label  class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-white"  >
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label  class="flex cursor-pointer items-center gap-2 text-sm text-white"   >
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label  class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label  class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-white"  >
+                <input type="checkbox" class="peer sr-only" />
+                <span class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label  class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label  class="flex cursor-pointer items-center gap-2 text-sm text-white" >
+                <input type="checkbox" class="peer sr-only" />
+                <span class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-2 text-sm text-white">
+                <input type="checkbox" class="peer sr-only" />
+                <span  class="relative h-5 w-5 shrink-0 rounded-[5px] border border-[#555] bg-[#202020] transition-colors after:absolute after:left-[6px] after:top-[2px] after:h-[11px] after:w-[6px] after:rotate-45 after:scale-0 after:border-b-2 after:border-r-2 after:border-white after:transition-transform after:content-[''] peer-checked:border-red-500 peer-checked:bg-red-500 peer-checked:after:scale-100 peer-focus-visible:ring-2 peer-focus-visible:ring-red-400"
+                ></span>
+                <span>ایران</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="filter relative">
+          <button class="trigger flex w-full items-center justify-between rounded-lg border bg-neutral-800 px-4 font-bold"
+            id="trigger"  type="button"  aria-expanded="true"  aria-controls="yearPanel" >
+            <span>سال تولید:</span
+            ><span class="arrow" aria-hidden="true"></span>
+          </button>
+          <section  class="panel absolute z-10 w-full rounded-lg border bg-neutral-900 p-4 shadow-xl"  id="yearPanel" aria-label="انتخاب بازه سال تولید"  >
+            <div class="top flex items-center justify-between gap-2">
+              <div  class="title whitespace-nowrap font-bold text-white"  id="summary"  aria-live="polite"  ></div>
+              <div  class="calendar flex overflow-hidden rounded-md bg-neutral-700" role="group"  aria-label="نوع تقویم"  >
+                <button  type="button"  id="gregorian"  class="active"  aria-pressed="true" >
+                  میلادی
+                </button>
+                <button type="button" id="jalali" aria-pressed="false">
+                  شمسی
+                </button>
+              </div>
+            </div>
+            <div class="range relative">
+              <div class="track absolute rounded-full bg-neutral-600"></div>
+              <div  class="fill absolute rounded-full bg-amber-400"  id="fill"  ></div>
+              <input  type="range"  id="minYear" min="1914"  max="2026" value="1914" aria-label="حداقل سال تولید" />
+              <input  type="range"  id="maxYear" min="1914"  max="2026"  value="2026"  aria-label="حداکثر سال تولید" />
+            </div>
+            <div class="labels flex justify-between text-xs font-bold">
+              <span id="minLabel"></span><span id="maxLabel"></span>
+            </div>
+          </section>
+        </div>
+        <button class="bg-[#5D5D5D] w-60 h-12 rounded-xl font-bold text-[12px]">
+          اعمال فیلتر
+        </button>
+      </section>
+      <section class="relative top-80 px-10">
+        <h3 class="text-[#E8E8E8] font-bold text-[15px]">
+          سریال سرخ و سیاه با دوبله ترکی
+        </h3>
+        <div class="grid grid-cols-4 gap-4 mt-8">
+          <a href="" class=""
+            ><img
+              src="./image/sorkh siah/imgi_135_pstrrow_4569_752.jpg"
+              alt=""
+              class="rounded-xl"
+          /></a>
+          <a href=""
+            ><img
+              src="./image/sorkh siah/imgi_136_pstrrow_4568_399.jpg"
+              alt=""
+              class="rounded-xl"
+          /></a>
+          <a href=""
+            ><img
+              src="./image/sorkh siah/imgi_137_pstrrow_4567_509.jpg"
+              alt=""
+              class="rounded-xl"
+          /></a>
+          <a href=""
+            ><img
+              src="./image/sorkh siah/imgi_138_pstrrow_4566_407.jpg"
+              alt=""
+              class="rounded-xl"
+          /></a>
+        </div>
+      </section>
+      <!-- SECTION OF COMEDI -->
+      <section class="relative top-98 px-10">
+        <!-- TOP SECTION OF COMEDI -->
+        <div class="flex justify-between">
+          <h3 class="text-[#E8E8E8] font-bold text-[16px]">کمدی پلاس</h3>
+          <a
+            href=""
+            class="flex text-[#F0B73F] items-center text-[14px] font-bold"
+          >
+            مشاهده همه<svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="#FECD03"
+              class="size-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+              />
+            </svg>
+          </a>
+        </div>
+        <!-- COMMEDI CARD -->
+        <div class="grid grid-cols-8 gap-4 mt-8">
+          <a href="" class=""
+            ><img
+              src="./image/komedi/imgi_38_mov_9936_163781.jpg"
+              alt=""
+              class="rounded-xl"
+            />
+            <span class="text-white text-[13px] font-bold">
+              بی خود بی جهت</span
+            ></a
+          >
+          <a href=""
+            ><img
+              src="./image/komedi/imgi_39_mov_8497_66196.jpg"
+              alt=""
+              class="rounded-xl"
+            />
+            <span class="text-white text-[13px] font-bold"> ایران برگر</span></a
+          >
+          <a href=""
+            ><img
+              src="./image/komedi/imgi_40_mov_85226_180-b.jpg"
+              alt=""
+              class="rounded-xl"
+            />
+            <span class="text-white text-[13px] font-bold"> ساده لوح</span>
+          </a>
+          <a href=""
+            ><img
+              src="./image/komedi/imgi_41_mov_4896_165046.jpg"
+              alt=""
+              class="rounded-xl"
+            />
+            <span class="text-white text-[13px] font-bold">
+              جنجال در عروسی</span
+            ></a
+          >
+          <a href=""
+            ><img
+              src="./image/komedi/imgi_41_mov_4896_165046.jpg"
+              alt=""
+              class="rounded-xl"
+            />
+            <span class="text-white text-[13px] font-bold">
+              جنجال در عروسی</span
+            ></a
+          >
+          <a href=""
+            ><img
+              src="./image/komedi/imgi_42_mov_39629_423-b.jpg"
+              alt=""
+              class="rounded-xl"
+            />
+            <span class="text-white text-[13px] font-bold"> دم سرخ ها</span></a
+          >
+          <a href=""
+            ><img
+              src="./image/komedi/imgi_43_mov_10211_63816.jpg"
+              alt=""
+              class="rounded-xl"
+            />
+            <span class="text-white text-[13px] font-bold"> نارنجی پوش</span></a
+          >
+          <a href=""
+            ><img
+              src="./image/komedi/imgi_45_mov_1747_193-b.jpg"
+              alt=""
+              class="rounded-xl"
+            />
+            <span class="text-white text-[13px] font-bold">
+              اخلاقتو خوب کن</span
+            ></a
+          >
+        </div>
+      </section>
+      <!-- SECTION OF EKHTESASI FILIMO -->
+      <section class="relative top-114 px-10">
+        <!-- TOP SECTION OF EKHTESASI FILIMO -->
+        <div class="flex justify-between">
+          <h3 class="text-[#E8E8E8] font-bold text-[16px]">
+            سریال اختصاصی فیلیمو
+          </h3>
+          <a
+            href=""
+            class="flex text-[#F0B73F] items-center text-[14px] font-bold"
+          >
+            مشاهده همه<svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="#FECD03"
+              class="size-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+              />
+            </svg>
+          </a>
+        </div>
+        <!-- EKHTESASI FILIMO CARD -->
+        <div class="grid grid-cols-4 gap-3 mt-8">
+          <a href="" class=""
+            ><img
+              src="./image/ekhtesasi filimo/1.jpg"
+              alt=""
+              class="rounded-xl"
+          /></a>
+          <a href=""
+            ><img
+              src="./image/ekhtesasi filimo/2.jpg"
+              alt=""
+              class="rounded-xl h-50 w-full"
+          /></a>
+          <a href=""
+            ><img
+              src="./image/ekhtesasi filimo/3.jpg"
+              alt=""
+              class="rounded-xl"
+          /></a>
+          <a href=""
+            ><img
+              src="./image/ekhtesasi filimo/4.jpg"
+              alt=""
+              class="rounded-xl"
+          /></a>
+        </div>
+      </section>
+      <!-- SECTION OF MIKRO DRAMA -->
+      <section class="relative top-130 px-10 mb-5">
+        <!-- TOP SECTION OF MIKRO DRAMA -->
+        <div class="flex justify-between">
+          <h3 class="text-[#E8E8E8] font-bold text-[16px]">میکرودراما</h3>
+          <a
+            href=""
+            class="flex text-[#F0B73F] items-center text-[14px] font-bold"
+          >
+            مشاهده همه<svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="#FECD03"
+              class="size-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+              />
+            </svg>
+          </a>
+        </div>
+        <!--MICRO DRAMA CARD CARD -->
+        <div class="grid grid-cols-6 gap-3 mt-8">
+          <div class="h-100 bg-red-200 rounded-xl overflow-hidden">
+            <a href=""
+              ><img
+                src="./image/micro/3.jpg"
+                alt=""
+                class="object-cover h-full"
+            /></a>
+          </div>
+          <div class="h-100 bg-red-200 rounded-xl overflow-hidden">
+            <a href=""
+              ><img
+                src="./image/micro/4.jpg"
+                alt=""
+                class="object-cover h-full"
+            /></a>
+          </div>
+          <div class="h-100 bg-red-200 rounded-xl overflow-hidden">
+            <a href=""
+              ><img
+                src="./image/micro/3.jpg"
+                alt=""
+                class="object-cover h-full"
+            /></a>
+          </div>
+          <div class="h-100 bg-red-200 rounded-xl overflow-hidden">
+            <a href=""
+              ><img
+                src="./image/micro/5.jpg"
+                alt=""
+                class="object-cover h-full"
+            /></a>
+          </div>
+          <div class="h-100 bg-red-200 rounded-xl overflow-hidden">
+            <a href=""
+              ><img
+                src="./image/micro/6.jpg"
+                alt=""
+                class="object-cover h-full"
+            /></a>
+          </div>
+          <div class="h-100 bg-red-200 rounded-xl overflow-hidden">
+            <a href=""
+              ><img
+                src="./image/micro/3.jpg"
+                alt=""
+                class="object-cover h-full"
+            /></a>
+          </div>
+        </div>
+      </section>
+      <!-- SECTION OF VARZESH -->
+      <section class="relative top-135 px-10">
+        <!-- TOP SECTION OF VARZESH -->
+        <div class="flex justify-between">
+          <h3 class="text-[#E8E8E8] font-bold text-[16px]">ورزش در خانه</h3>
+          <a
+            href=""
+            class="flex text-[#F0B73F] items-center text-[14px] font-bold"
+          >
+            مشاهده همه<svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="#FECD03"
+              class="size-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+              />
+            </svg>
+          </a>
+        </div>
+        <!-- VARZESH CARD -->
+        <div class="grid grid-cols-8 gap-4 mt-8">
+          <a href=""><img src="./image/varzesh/1.jpg" class="rounded-xl"  alt=""></a>
+          <a href=""><img src="./image/varzesh/2.jpg" class="rounded-xl"  alt=""></a>
+          <a href=""><img src="./image/varzesh/3.jpg" class="rounded-xl"  alt=""></a>
+          <a href=""><img src="./image/varzesh/4.jpg" class="rounded-xl"  alt=""></a>
+          <a href=""><img src="./image/varzesh/5.jpg" class="rounded-xl"  alt=""></a>
+          <a href=""><img src="./image/varzesh/6.jpg" class="rounded-xl"  alt=""></a>
+          <a href=""><img src="./image/varzesh/7.jpg" class="rounded-xl"  alt=""></a>
+          <a href=""><img src="./image/varzesh/8.jpg" class="rounded-xl"  alt=""></a>
+        </div>
+      </section>
+  </main>
+
+  
 </body>
 </html>
