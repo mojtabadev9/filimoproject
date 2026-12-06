@@ -963,6 +963,17 @@
     }
   }
 }
+#hero article > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3) 20%, transparent 50%);
+}
+#hero article > div > div {
+  z-index: 2;
+}
 .special-section {
   isolation: isolate;
   top: min(120vh, 56.25vw);
