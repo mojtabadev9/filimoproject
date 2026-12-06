@@ -963,6 +963,17 @@
     }
   }
 }
+.special-section {
+  isolation: isolate;
+}
+.special-section::before {
+  content: "";
+  position: absolute;
+  inset: -80px 0 -40px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(21, 21, 21, 0.72) 100px, rgba(21, 21, 21, 0.92) 75%, #151515);
+}
 .filter {
   width: min(360px, calc(100vw - 32px));
   position: relative;
