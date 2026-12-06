@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+@theme {
+  --animate-hero-fade: herofade 18s infinite;
+
+  @keyframes herofade {
+    0% {
+      opacity: 0;
+      visibility: hidden;
+    }
+    4% {
+      opacity: 1;
+      visibility: visible;
+    }
+    33% {
+      opacity: 1;
+      visibility: visible;
+    }
+    38% {
+      opacity: 0;
+      visibility: hidden;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+.filter { width: min(360px, calc(100vw - 32px)); position: relative; align-self: center;  }
+  .trigger { width: 100%; height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; border: 1px solid #3a3a3a; border-radius: 8px; color: #e5e5e5; background: #242424; font: bold 13px Tahoma, sans-serif; cursor: pointer; }
+  .arrow { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #888; transition: transform .2s; }
+  .trigger[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  .panel { position: absolute; top: 54px; right: 0; z-index: 2; width: 100%; padding: 16px; background: #1f1f1f; border: 1px solid #303030; border-radius: 9px; box-shadow: 0 12px 25px #0004; }
+  .panel[hidden] { display: none; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .title { font-size: 13px; font-weight: bold; white-space: nowrap; }
+  .calendar { display: flex; direction: ltr; border-radius: 7px; overflow: hidden; background: #303030; }
+  .calendar button { border: 0; background: transparent; color: #888; padding: 10px 13px; font: bold 12px Tahoma, sans-serif; cursor: pointer; }
+  .calendar button.active { background: #393939; color: #f4f4f4; }
+  .range { position: relative; height: 30px; margin-top: 20px; direction: ltr; }
+  .track, .fill { position: absolute; top: 13px; height: 4px; border-radius: 4px; }
+  .track { left: 0; right: 0; background: #555; }
+  .fill { background: #f7b83e; }
+  .range input { -webkit-appearance: none; appearance: none; position: absolute; left: 0; top: 0; width: 100%; height: 30px; margin: 0; background: transparent; pointer-events: none; direction: ltr; }
+  .range input::-webkit-slider-runnable-track { height: 4px; background: transparent; }
+  .range input::-webkit-slider-thumb { -webkit-appearance: none; width: 17px; height: 17px; margin-top: -6.5px; border: 0; border-radius: 50%; background: #f7b83e; cursor: grab; pointer-events: auto; }
+  .range input::-moz-range-track { height: 4px; background: transparent; }
+  .range input::-moz-range-thumb { width: 17px; height: 17px; border: 0; border-radius: 50%; background: #f7b83e; cursor: grab; pointer-events: auto; }
+  .range input:focus-visible::-webkit-slider-thumb { outline: 3px solid #fff; outline-offset: 2px; }
+  .labels { display: flex; justify-content: space-between; direction: ltr; padding: 0 2px; color: #ddd; font-size: 11px; font-weight: bold; }
